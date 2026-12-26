@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "author": "odv",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": -28.8, "left": -43.16, "attrs": {} },
+    {
+      "type": "wokwi-led-strip",
+      "id": "strip1",
+      "top": -93.9,
+      "left": 0,
+      "attrs": { "pixels": "5" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "strip1:VDD", "esp:5V", "red", [ "h0" ] ],
+    [ "strip1:DIN", "esp:2", "green", [ "h0" ] ],
+    [ "strip1:VSS", "esp:GND.1", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
